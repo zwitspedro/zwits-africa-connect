@@ -17,6 +17,7 @@ import { Route as BecomeAProviderRouteImport } from './routes/become-a-provider'
 import { Route as BusinessRouteImport } from './routes/business'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CustomerRouteImport } from './routes/customer'
 import { Route as DeliveryRouteImport } from './routes/delivery'
 import { Route as DriversRouteImport } from './routes/drivers'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -174,6 +175,11 @@ const CareersRoute = CareersRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomerRoute = CustomerRouteImport.update({
+  id: '/customer',
+  path: '/customer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DeliveryRoute = DeliveryRouteImport.update({
@@ -825,6 +831,7 @@ export interface FileRoutesByFullPath {
   '/business': typeof BusinessRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/customer': typeof CustomerRoute
   '/delivery': typeof DeliveryRouteWithChildren
   '/drivers': typeof DriversRoute
   '/faq': typeof FaqRoute
@@ -953,6 +960,7 @@ export interface FileRoutesByTo {
   '/business': typeof BusinessRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/customer': typeof CustomerRoute
   '/drivers': typeof DriversRoute
   '/faq': typeof FaqRoute
   '/forgot-password': typeof ForgotPasswordRoute
@@ -1075,6 +1083,7 @@ export interface FileRoutesById {
   '/business': typeof BusinessRoute
   '/careers': typeof CareersRoute
   '/contact': typeof ContactRoute
+  '/customer': typeof CustomerRoute
   '/delivery': typeof DeliveryRouteWithChildren
   '/drivers': typeof DriversRoute
   '/faq': typeof FaqRoute
@@ -1205,6 +1214,7 @@ export interface FileRouteTypes {
     | '/business'
     | '/careers'
     | '/contact'
+    | '/customer'
     | '/delivery'
     | '/drivers'
     | '/faq'
@@ -1333,6 +1343,7 @@ export interface FileRouteTypes {
     | '/business'
     | '/careers'
     | '/contact'
+    | '/customer'
     | '/drivers'
     | '/faq'
     | '/forgot-password'
@@ -1454,6 +1465,7 @@ export interface FileRouteTypes {
     | '/business'
     | '/careers'
     | '/contact'
+    | '/customer'
     | '/delivery'
     | '/drivers'
     | '/faq'
@@ -1584,6 +1596,7 @@ export interface RootRouteChildren {
   BusinessRoute: typeof BusinessRoute
   CareersRoute: typeof CareersRoute
   ContactRoute: typeof ContactRoute
+  CustomerRoute: typeof CustomerRoute
   DeliveryRoute: typeof DeliveryRouteWithChildren
   DriversRoute: typeof DriversRoute
   FaqRoute: typeof FaqRoute
@@ -1672,6 +1685,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/customer': {
+      id: '/customer'
+      path: '/customer'
+      fullPath: '/customer'
+      preLoaderRoute: typeof CustomerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/delivery': {
@@ -2809,6 +2829,7 @@ const rootRouteChildren: RootRouteChildren = {
   BusinessRoute: BusinessRoute,
   CareersRoute: CareersRoute,
   ContactRoute: ContactRoute,
+  CustomerRoute: CustomerRoute,
   DeliveryRoute: DeliveryRouteWithChildren,
   DriversRoute: DriversRoute,
   FaqRoute: FaqRoute,
