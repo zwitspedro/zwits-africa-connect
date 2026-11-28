@@ -1,4 +1,11 @@
 # Current request
+- [x] Operational Growth V1: audit existing doorway, driver verification, dispatch eligibility and V5 evidence without changing real records.
+- [x] Operational Growth V1: defer new offline-worker registration on /, /home, /customer and /provider; preserve registration after portal navigation.
+- [ ] Operational Growth V1: fresh six-width custom-domain checks, throttled network measurements, regression tests and consolidated report.
+- [ ] Operational Growth V1: driver recruitment statuses, private review notes, interview/training and separate admin-only activation; blocked by paused Lovable Cloud and unavailable installed-schema inspection/migrations. Existing approval must not be mistaken for separate activation.
+- [ ] Operational Growth V1: existing-account auth and V4/historical evidence recheck; blocked by paused Lovable Cloud. Resume requested, no accounts or permissions changed.
+- [ ] Operational Growth V1: complete isolated-hosted V5 journey and failures; requires accessible isolated draft database and results; never post artificial main-hosted financial transactions.
+- [ ] Operational Growth V1: publish performance adjustment after current security checks and verification; existing approved doorway remains live meanwhile.
 - [x] Doorway V2.1: published; custom-domain routes, 12 mobile checks and throttled measurements done. Report docs/DOORWAY_V21_PRODUCTION_ACCEPTANCE_2026-11-24.md.
 - [ ] Verify existing customer/provider/driver logins, Google exchange and role redirects; blocked while Lovable Cloud is paused.
 - [x] Doorway V2: two-choice / and /home, separate customer/provider entries, 24 six-width checks and nine destinations passed; auth logic unchanged, signed-in redirect and production bandwidth NOT VERIFIED. Report: docs/DOORWAY_V2_IMPLEMENTATION_2026-11-18.md.

@@ -5,6 +5,8 @@
  * where a cached app shell would serve stale HTML. In any refused context we
  * actively unregister a previously installed /sw.js so nobody gets stuck.
  */
+import { shouldRegisterOfflineSupport } from './pwa-entry-policy';
+
 const SW_URL = "/sw.js";
 
 function isRefusedContext(): boolean {
@@ -44,6 +46,9 @@ export function registerZwitsPwa() {
     void unregisterAppWorker();
     return;
   }
+  // Existing workers remain intact. A new visitor only registers after choosing
+  // an actual experience, avoiding background fonts, icons and map styles here.
+  if (!shouldRegisterOfflineSupport(window.location.pathname)) return;
   void navigator.serviceWorker.register(SW_URL, { scope: "/" }).catch(() => {
     /* offline support is best-effort; the app works fine without it */
   });
